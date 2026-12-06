@@ -1,19 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
 const faq = [
-  ['Как да започна?', 'Избери план от страницата с цени и създай акаунт.'],
-  ['Как работи входната проверка?', 'Първото писмо от нов подател отива в изчакване. Одобряваш го и следващите стигат директно.'],
-  ['Мога ли да използвам свой домейн?', 'Да, чрез плана „Домейни“. Нужни са няколко DNS записа.'],
-  ['Как да се свържа с поддръжката?', 'Пиши на help@plik.example (примерен адрес).'],
+  ['How do I get started?', 'Choose a plan on the pricing page and create an account.'],
+  ['How does the Screener work?', 'The first message from a new sender waits for your review. Approve them once and future messages go straight to your inbox.'],
+  ['Can I use my own domain?', 'Yes. Choose the Domains plan and add a few DNS records.'],
+  ['How do I contact support?', 'Email help@howay.example (demo address).'],
 ];
 ---
-<Layout title="Помощ">
-  <div class="mx-auto max-w-2xl px-5 pt-14">
-    <h1 class="font-display text-4xl font-bold">Помощ</h1>
-    <div class="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+<Layout title="Help">
+  <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="mx-auto max-w-3xl">
+      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-leaf">We're here to help</p>
+      <h1 class="mt-5 font-display text-5xl font-bold sm:text-6xl">Help and answers.</h1>
+      <p class="mt-5 text-lg leading-8 text-ink/70">A few quick answers about the Howay demo.</p>
+    <div class="mt-10 divide-y divide-ink/10 rounded-3xl border border-ink/10 bg-white/70 px-6 sm:px-8">
       {faq.map(([q, a]) => (
-        <details class="py-4"><summary class="cursor-pointer font-semibold">{q}</summary><p class="mt-2 text-ink/80">{a}</p></details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 font-semibold marker:hidden">
+            {q}
+            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-mist text-lg transition group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-4 max-w-2xl leading-7 text-ink/65">{a}</p>
+        </details>
       ))}
+    </div>
     </div>
   </div>
 </Layout>

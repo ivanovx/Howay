@@ -1,10 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="За нас">
-  <div class="mx-auto max-w-2xl px-5 pt-14">
-    <h1 class="font-display text-4xl font-bold">За нас</h1>
-    <p class="mt-5 text-lg leading-relaxed">Плик е демо проект, изграден с Astro и Tailwind CSS. Следва структурата на сайта hey.com – начална, функции, цени, работа, домейни, помощ, поверителност и вход – но има собствен текст и собствена идентичност.</p>
-    <p class="mt-4 text-lg leading-relaxed">Идеята е проста: пощата да работи за теб, а не ти за нея.</p>
+<Layout title="About">
+  <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-leaf">About Howay</p>
+    <div class="mt-6 grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-end">
+      <h1 class="max-w-3xl font-display text-5xl font-bold leading-[1.05] sm:text-6xl">Email should work <span class="text-marigold">for you.</span></h1>
+      <p class="max-w-lg text-lg leading-8 text-ink/70">Howay is a demo project for a calmer inbox: less noise, more control, and a clear place for the messages you actually want.</p>
+    </div>
+    <section class="mt-14 rounded-[2rem] bg-mist/70 p-8 sm:p-12">
+      <p class="max-w-3xl font-display text-2xl font-semibold leading-relaxed sm:text-3xl">The idea is simple: email should work for you, not the other way around.</p>
+      <p class="mt-5 max-w-2xl leading-7 text-ink/65">Howay is built with Astro and Tailwind CSS. This demo shows the direction of the product; it is not yet a complete email service.</p>
+    </section>
   </div>
 </Layout>

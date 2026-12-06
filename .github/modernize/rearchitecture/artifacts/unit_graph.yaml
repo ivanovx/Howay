@@ -1,0 +1,87 @@
+units:
+  - name: home-page
+    trigger: route
+    trigger_detail: "GET /"
+    source_anchors:
+      - path: src/postbox/lib/postbox_web/controllers/page_controller.ex
+        line: 4
+      - path: src/postbox/lib/postbox_web/controllers/page_html/home.html.heex
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: phoenix-router
+        used_fields: ["GET /"]
+      - module: web-layouts
+        used_fields: ["root", "theme_toggle"]
+
+  - name: account-access
+    trigger: route
+    trigger_detail: "Registration, sign-in/magic-link confirmation, account settings, password update, and logout routes"
+    source_anchors:
+      - path: src/postbox/lib/postbox_web/live/user_live/registration.ex
+        line: 1
+      - path: src/postbox/lib/postbox_web/live/user_live/login.ex
+        line: 1
+      - path: src/postbox/lib/postbox_web/live/user_live/confirmation.ex
+        line: 1
+      - path: src/postbox/lib/postbox_web/live/user_live/settings.ex
+        line: 1
+      - path: src/postbox/lib/postbox_web/controllers/user_session_controller.ex
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: phoenix-router
+        used_fields: ["account-routes"]
+      - module: web-layouts
+        used_fields: ["app"]
+      - module: ecto-repo
+        used_fields: ["transaction", "insert", "update", "delete_all"]
+      - module: account-user
+        used_fields: ["email", "hashed_password", "confirmed_at", "authenticated_at"]
+
+  - name: mail-processing
+    trigger: api
+    trigger_detail: "Public Postbox.Mail context API: ingest/3, approve_sender/3, block_sender/2, and read operations"
+    source_anchors:
+      - path: src/postbox/lib/postbox/mail.ex
+        line: 1
+      - path: src/postbox/lib/postbox/mail/mailbox.ex
+        line: 1
+      - path: src/postbox/lib/postbox/mail/parser.ex
+        line: 1
+      - path: src/postbox/lib/postbox/mail/parser/basic.ex
+        line: 1
+      - path: src/postbox/lib/postbox/storage.ex
+        line: 1
+      - path: src/postbox/lib/postbox/storage/local.ex
+        line: 1
+      - path: src/postbox/lib/postbox/storage/s3.ex
+        line: 1
+      - path: src/postbox/lib/postbox/mail/clearance.ex
+        line: 1
+      - path: src/postbox/lib/postbox/mail/topic.ex
+        line: 1
+      - path: src/postbox/lib/postbox/mail/message.ex
+        line: 1
+      - path: src/postbox/lib/postbox/mail/attachment.ex
+        line: 1
+    exported_signature:
+      - method: "Postbox.Mail.ingest(user, raw_eml, opts \\\\ []) -> {:ok, :delivered | :held | :dropped, message | nil}"
+        source_loc: "src/postbox/lib/postbox/mail.ex:27"
+        stability: must_preserve
+      - method: "Postbox.Mail.approve_sender(user, sender, stream) -> {:ok, integer} | error"
+        source_loc: "src/postbox/lib/postbox/mail.ex:90"
+        stability: must_preserve
+      - method: "Postbox.Mail.block_sender(user, sender) -> result"
+        source_loc: "src/postbox/lib/postbox/mail.ex:125"
+        stability: must_preserve
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: ecto-repo
+        used_fields: ["transaction", "insert", "update", "delete_all", "all"]
+      - module: account-user
+        used_fields: ["id"]

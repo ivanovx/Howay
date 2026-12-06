@@ -1,0 +1,9 @@
+unit: mail-processing
+commit: false
+candidate_splits:
+  - id: "src/postbox/lib/postbox/mail.ex:26-75"
+    drivers: [concern_split, execution_model_split]
+    rationale: "Mail ingestion parses, screens, persists, and broadcasts, while sender approval/blocking mutate screening policy and reclassify held messages."
+    source_slice:
+      file: "src/postbox/lib/postbox/mail.ex"
+      lines: [26, 150]

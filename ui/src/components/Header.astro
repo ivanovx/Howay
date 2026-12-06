@@ -1,27 +1,74 @@
 ---
 const links = [
-  ['/features', 'Функции'],
-  ['/pricing', 'Цени'],
-  ['/work', 'За работа'],
-  ['/domains', 'Домейни'],
-  ['/help', 'Помощ'],
+  { href: '/features', label: 'Features' },
+  { href: '/work', label: 'For work' },
+  { href: '/domains', label: 'Domains' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/help', label: 'FAQs' },
 ];
 const path = Astro.url.pathname;
 ---
-<header class="border-b border-ink/10">
-  <nav class="mx-auto max-w-5xl px-5 py-4 flex items-center justify-between gap-4">
-    <a href="/" class="font-display text-2xl font-bold">Плик</a>
-    <ul class="hidden md:flex gap-6 text-sm">
-      {links.map(([href, label]) => (
-        <li><a href={href} class:list={['hover:underline underline-offset-4', path.startsWith(href) && 'font-semibold underline']}>{label}</a></li>
+<header class="sticky top-4 z-50 mx-auto mt-4 w-[calc(100%-2rem)] max-w-6xl rounded-full border border-ink/5 bg-white/95 shadow-card backdrop-blur-md">
+  <nav class="mx-auto flex items-center justify-between gap-4 px-4 py-3 sm:px-6" aria-label="Main navigation">
+    <a href="/" class="group flex shrink-0 items-center gap-2" aria-label="Howay — home">
+      <span class="grid size-10 place-items-center rounded-full bg-gradient-to-br from-marigold to-leaf text-lg font-bold text-white transition-transform group-hover:-rotate-12" aria-hidden="true">H</span>
+      <span class="font-display text-2xl font-bold tracking-tight">Howay</span>
+    </a>
+    <ul class="hidden items-center gap-5 xl:gap-7 lg:flex">
+      {links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={path.startsWith(href) ? 'page' : undefined}
+            class:list={[
+              'text-[10px] font-bold uppercase tracking-[0.12em] text-ink/75 transition-colors hover:text-marigold xl:text-[11px]',
+              path.startsWith(href) && 'text-ink',
+            ]}
+          >{label}</a>
+        </li>
       ))}
     </ul>
-    <div class="flex items-center gap-3 text-sm">
-      <a href="/login" class="hover:underline underline-offset-4">Вход</a>
-      <a href="/pricing" class="rounded-full bg-ink text-paper px-4 py-2 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marigold">Започни</a>
+    <div class="hidden shrink-0 items-center gap-4 sm:flex">
+      <a href="/login" class="rounded-full bg-mist px-5 py-3 text-[10px] font-bold uppercase tracking-[0.13em] transition-colors hover:bg-ink hover:text-white">Sign in</a>
+      <a href="/pricing" class="rounded-full bg-gradient-to-r from-marigold to-leaf px-5 py-3 text-[10px] font-bold uppercase tracking-[0.13em] text-white transition hover:brightness-110">Try Howay</a>
     </div>
+    <button
+      class="grid size-11 place-items-center rounded-full bg-mist lg:hidden"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="size-5" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+      </svg>
+    </button>
   </nav>
-  <ul class="md:hidden flex gap-4 overflow-x-auto px-5 pb-3 text-sm">
-    {links.map(([href, label]) => <li class="shrink-0"><a href={href}>{label}</a></li>)}
-  </ul>
+  <div id="mobile-menu" class="hidden border-t border-ink/10 px-5 pb-6 pt-3 lg:hidden" data-menu-panel>
+    <ul class="grid">
+      {links.map(({ href, label }) => (
+        <li class="border-b border-ink/10">
+          <a href={href} class="block py-4 text-xs font-bold uppercase tracking-[0.16em]">{label}</a>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-5 flex items-center gap-5">
+      <a href="/login" class="text-xs font-bold uppercase tracking-[0.16em]">Sign in</a>
+      <a href="/pricing" class="rounded-full bg-gradient-to-r from-marigold to-leaf px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white">Try Howay</a>
+    </div>
+  </div>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-menu-panel]');
+
+  toggle?.addEventListener('click', () => {
+    if (!panel) return;
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Open menu' : 'Close menu');
+    panel.classList.toggle('hidden', expanded);
+  });
+</script>

@@ -1,0 +1,9 @@
+unit: home-page
+bindings:
+  - type: route-declaration
+    name: "GET /"
+    source_loc: "src/postbox/lib/postbox_web/router.ex:23"
+    target: "PostboxWeb.PageController.home/2"
+    must_appear_in_target: true
+    notes: "Browser pipeline with session, flash, root layout, CSRF protection, secure headers, and current-scope assignment."
+runtime_config: []

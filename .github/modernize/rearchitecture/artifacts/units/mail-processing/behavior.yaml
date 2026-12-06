@@ -1,0 +1,46 @@
+unit: mail-processing
+side_effects:
+  - source_loc: "src/postbox/lib/postbox/mail.ex:203"
+    effect: "Write original EML bytes through the configured storage adapter before persisting parsed message metadata."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox/mail.ex:232"
+    effect: "Broadcast per-user mail events through Phoenix PubSub after successful delivery or sender approval."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox/mail.ex:64"
+    effect: "For held mail, create a pending sender clearance if absent and persist the message without a topic."
+    must_preserve: true
+branches:
+  - source_loc: "src/postbox/lib/postbox/mail.ex:38"
+    condition: "Sender clearance is blocked."
+    behavior: "Drop the message and return {:ok, :dropped, nil}."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox/mail.ex:41"
+    condition: "Sender is approved and the message is authenticated."
+    behavior: "Deliver into the clearance-selected stream, defaulting to :imbox."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox/mail.ex:44"
+    condition: "Sender is unknown, pending, or message authentication is false."
+    behavior: "Hold the mail for screening; unauthenticated mail is not trusted solely from its From header."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox/mail.ex:104"
+    condition: "Sender is approved."
+    behavior: "Move held messages for that sender into the selected stream and update their topics."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/postbox/lib/postbox/mail.ex:33"
+    trigger: "Parser returns an error."
+    outcome: "Propagate the parse error; no clearance or message record is created."
+    contract: "Parser callback returns {:error, term()}."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox/mail.ex:206"
+    trigger: "Storage adapter does not return :ok."
+    outcome: "Mailbox rescues the resulting exception, logs it, and returns {:error, exception}; the database write has not started."
+    contract: "Storage callback returns :ok | {:error, term()}; mailbox call returns {:error, exception} for rescued exceptions."
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "src/postbox/lib/postbox/mail.ex:54"
+    scope: "Per-user writes are serialized through a GenServer. Topic selection/creation, message insert, and clearance/message changes are grouped in database transactions. Raw object storage is outside the database transaction."
+    isolation: "Database adapter default; no explicit isolation override found."
+    must_preserve: true

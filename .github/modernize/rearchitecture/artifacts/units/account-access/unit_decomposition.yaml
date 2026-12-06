@@ -1,0 +1,9 @@
+unit: account-access
+commit: false
+candidate_splits:
+  - id: "src/postbox/lib/postbox_web/live/user_live/settings.ex:1"
+    drivers: [concern_split]
+    rationale: "Account maintenance (email/password changes and sudo-mode rules) is separable from registration, login, and magic-link lifecycle."
+    source_slice:
+      file: "src/postbox/lib/postbox_web/live/user_live/settings.ex"
+      lines: [1, 159]

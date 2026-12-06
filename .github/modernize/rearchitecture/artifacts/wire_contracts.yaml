@@ -1,0 +1,51 @@
+contracts:
+  - name: "Landing page"
+    unit: home-page
+    type: rest
+    stability: must_preserve
+    source_loc: "src/postbox/lib/postbox_web/router.ex:23"
+    contract:
+      method: "GET"
+      path: "/"
+      request: "Browser request through :browser pipeline"
+      response: "HTML rendered by PageController.home/2 and PageHTML.home"
+      error: "Phoenix error HTML for not-found/server errors"
+      auth: "No authentication required"
+    target_contract:
+      method: "GET / -> HTML landing page"
+      notes: "Analysis baseline only; no target framework or alternate contract was specified."
+    semantic_divergence: []
+
+  - name: "Account routes and session forms"
+    unit: account-access
+    type: rest
+    stability: must_preserve
+    source_loc: "src/postbox/lib/postbox_web/router.ex:49"
+    contract:
+      method: "GET/POST/DELETE"
+      path: "/users/register; /users/log-in; /users/log-in/:token; /users/settings; /users/settings/confirm-email/:token; /users/update-password; /users/log-out"
+      request: "Phoenix LiveView form events and URL-encoded POST/DELETE forms"
+      response: "Server-rendered/LiveView HTML, session and signed remember-me cookie, flash messages, or redirects"
+      error: "Validation errors in LiveView; invalid credentials/magic links return generic user-facing errors"
+      auth: "Registration/login public; settings and password update require authentication; settings require sudo-mode"
+    target_contract:
+      method: "Preserve the current listed route paths, verbs, form behavior, cookie/session semantics, and redirect/error responses."
+      notes: "No target framework or alternate contract was specified."
+    semantic_divergence: []
+
+  - name: "Mail context API"
+    unit: mail-processing
+    type: sdk
+    stability: must_preserve
+    source_loc: "src/postbox/lib/postbox/mail.ex:27"
+    contract:
+      method: "Postbox.Mail.ingest/3; approve_sender/3; block_sender/2"
+      path: "Elixir module API (not an HTTP or SMTP listener)"
+      request: "User struct, raw EML binary/options; sender string and stream enum for moderation"
+      response: "{:ok, :delivered | :held | :dropped, message | nil}; moderation returns result tuples"
+      error: "Parser/storage/Repo errors propagate according to each function path"
+      auth: "Caller supplies the user; no network authentication boundary is currently wired"
+    target_contract:
+      method: "Preserve Postbox.Mail context function contracts and screening/thread/storage outcomes."
+      notes: "Analysis baseline only. Source comments identify SMTP as a future edge; none is declared in the router or supervision tree."
+    semantic_divergence: []

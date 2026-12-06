@@ -1,14 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const items = ['Споделени теми с коментари за екипа', 'Общи адреси като hello@ и support@', 'Бележки към писма, видими за колегите', 'Проследяване кой е поел отговора'];
+const items = ['Shared threads with comments for your team', 'Shared addresses like hello@ and support@', 'Notes on messages your teammates can see', 'Track who has taken ownership of a reply'];
 ---
-<Layout title="За работа" description="Поща, проектирана за екипи.">
-  <div class="mx-auto max-w-4xl px-5 pt-14">
-    <h1 class="font-display text-4xl font-bold">Поща за екипи, без хаос.</h1>
-    <p class="mt-3 text-lg text-ink/80 max-w-xl">Същото спокойствие като в личния план, плюс инструменти за съвместна работа.</p>
-    <ul class="mt-8 space-y-3 list-disc pl-5 text-lg">
-      {items.map((i) => <li>{i}</li>)}
-    </ul>
-    <a href="/domains" class="inline-block mt-8 rounded-full bg-marigold px-6 py-3 font-semibold">Свържи домейн</a>
+<Layout title="For work" description="Email designed for teams.">
+  <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="grid gap-12 md:grid-cols-[1fr_0.9fr] md:items-center">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-leaf">Better together</p>
+        <h1 class="mt-6 max-w-2xl font-display text-5xl font-bold leading-[1.05] sm:text-6xl">Team email, <span class="text-marigold">without the chaos.</span></h1>
+        <p class="mt-5 max-w-xl text-lg leading-8 text-ink/70">The calm of a personal inbox, with thoughtful tools for working together.</p>
+        <a href="/domains" class="mt-8 inline-flex rounded-full bg-marigold px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-ink">Connect your domain <span class="ml-3" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="rounded-[2rem] bg-[#E3ECE0] p-7 sm:p-9">
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-leaf">Made for working together</p>
+        <ul class="mt-6 space-y-3">
+          {items.map((i) => (
+            <li class="flex items-start gap-3 rounded-2xl bg-paper/80 p-4">
+              <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-leaf text-xs font-bold text-white" aria-hidden="true">✓</span>
+              <span class="text-sm font-medium leading-6">{i}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   </div>
 </Layout>

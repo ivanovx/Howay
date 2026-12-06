@@ -1,39 +1,105 @@
 ---
 import Layout from '../layouts/Layout.astro';
 const rows = [
-  ['Мария Петрова', 'Обядваме ли в четвъртък?', 'Входящи'],
-  ['Банка ДСК', 'Новото ви извлечение е готово', 'Касови бележки'],
-  ['Седмичен бюлетин', '5 статии, които си заслужава да прочетете', 'Бюлетини'],
+  { initials: 'MP', from: 'Maria Petrova', subject: 'Lunch on Thursday?', tag: 'People', color: 'bg-[#F9D7C8]' },
+  { initials: 'AB', from: 'Acme Bank', subject: 'Your monthly statement is ready', tag: 'Receipts', color: 'bg-[#DCE7D8]' },
+  { initials: 'WN', from: 'Weekly Notes', subject: '5 ideas for a calmer week', tag: 'Newsletters', color: 'bg-[#F2E5B8]' },
 ];
 ---
-<Layout title="Поща, подредена по твоя начин">
-  <section class="mx-auto max-w-5xl px-5 pt-16 pb-12 grid gap-10 md:grid-cols-2 items-center">
-    <div>
-      <h1 class="font-display text-4xl md:text-5xl font-bold leading-tight">Пощата ти, подредена по твоя начин.</h1>
-      <p class="mt-5 text-lg text-ink/80 max-w-md">Непознатите податели чакат на входа, докато ти решиш дали да им отвориш. Без реклами, без следящи пиксели.</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/pricing" class="rounded-full bg-marigold px-6 py-3 font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">Избери план</a>
-        <a href="/features" class="rounded-full border border-ink/30 px-6 py-3 font-medium">Виж функциите</a>
+<Layout title="Email, on your terms">
+  <section class="mx-auto mt-8 max-w-[calc(100%-2rem)] rounded-[2.5rem] bg-[#F0EEF0] p-3 sm:mt-10 sm:max-w-[calc(100%-4rem)] sm:p-6 lg:p-8">
+    <div class="rounded-[2rem] bg-white px-5 py-12 text-center shadow-card sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+      <div class="mx-auto grid max-w-3xl gap-3 text-[10px] font-bold uppercase tracking-[0.14em] text-ink/60 sm:grid-cols-3 sm:text-xs">
+        <p class="rounded-full bg-[#F7F5F3] px-4 py-3">Less noise</p>
+        <p class="rounded-full bg-[#F7F5F3] px-4 py-3">More control</p>
+        <p class="rounded-full bg-[#F7F5F3] px-4 py-3">Email for you</p>
       </div>
-    </div>
-    <div class="rounded-2xl bg-white border border-ink/10 p-4 shadow-sm" aria-label="Пример за входяща поща">
-      <ul class="divide-y divide-ink/10">
-        {rows.map(([from, subject, tag]) => (
-          <li class="py-3 flex items-start justify-between gap-3">
-            <div class="min-w-0">
-              <p class="font-semibold truncate">{from}</p>
-              <p class="text-sm text-ink/70 truncate">{subject}</p>
-            </div>
-            <span class="shrink-0 rounded-full bg-mist px-3 py-1 text-xs">{tag}</span>
-          </li>
-        ))}
-      </ul>
+      <h1 class="mx-auto mt-10 max-w-5xl font-sans text-5xl font-black leading-[0.98] tracking-[-0.055em] sm:mt-12 sm:text-6xl md:text-7xl xl:text-[5.5rem]">
+        Email, <span class="bg-gradient-to-r from-[#5D36F0] via-[#A24DD2] to-[#E56F9A] bg-clip-text text-transparent">on your terms.</span>
+      </h1>
+      <p class="mx-auto mt-7 max-w-4xl text-xl font-black leading-tight tracking-tight sm:text-2xl lg:text-3xl">
+        The messages you care about get through. New senders wait for your say.
+      </p>
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-ink/65 sm:text-base">
+        No ads. No endless sorting. Just an inbox that respects your time.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/pricing" class="rounded-full bg-gradient-to-r from-[#603AF4] to-[#246DEB] px-7 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-card transition hover:-translate-y-0.5 hover:brightness-110">Try Howay <span aria-hidden="true">↗</span></a>
+        <a href="/features" class="rounded-full bg-mist px-7 py-4 text-xs font-bold uppercase tracking-[0.14em] transition hover:bg-ink hover:text-white">See how it works</a>
+      </div>
+      <p class="mt-4 text-xs text-ink/45">A demo project · Explore without signing up</p>
+
+      <div class="relative mx-auto mt-12 max-w-3xl rounded-[1.75rem] border border-ink/10 bg-[#FCFBFA] p-4 text-left shadow-card sm:mt-16 sm:p-7" aria-label="Howay inbox preview">
+        <div class="flex items-center justify-between border-b border-ink/10 pb-4">
+          <div>
+            <p class="font-display text-xl font-bold">Your inbox</p>
+            <p class="mt-1 text-xs text-ink/50">A little more organized. At last.</p>
+          </div>
+          <span class="grid size-10 place-items-center rounded-full bg-mist text-sm font-bold text-leaf">H</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 py-4">
+          <div class="rounded-2xl bg-[#F1EDFF] p-3"><p class="text-[9px] font-bold uppercase tracking-wider text-ink/55">Inbox</p><p class="mt-2 font-display text-xl font-bold">12</p></div>
+          <div class="rounded-2xl bg-[#E9F0FF] p-3"><p class="text-[9px] font-bold uppercase tracking-wider text-ink/55">Newsletters</p><p class="mt-2 font-display text-xl font-bold">4</p></div>
+          <div class="rounded-2xl bg-[#FBEAF1] p-3"><p class="text-[9px] font-bold uppercase tracking-wider text-ink/55">Receipts</p><p class="mt-2 font-display text-xl font-bold">2</p></div>
+        </div>
+        <div class="flex items-center justify-between pb-3">
+          <p class="text-xs font-bold uppercase tracking-[0.15em]">Important to you</p>
+          <span class="text-xs text-ink/45">View all</span>
+        </div>
+        <ul class="divide-y divide-ink/10">
+          {rows.map(({ initials, from, subject, tag, color }) => (
+            <li class="flex items-center gap-3 py-4">
+              <span class:list={['grid size-10 shrink-0 place-items-center rounded-full text-xs font-bold', color]}>{initials}</span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-bold">{from}</p>
+                <p class="mt-1 truncate text-xs text-ink/60">{subject}</p>
+              </div>
+              <span class="hidden shrink-0 rounded-full bg-paper px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-ink/60 sm:inline">{tag}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-2 flex items-center gap-3 rounded-2xl border border-dashed border-ink/20 bg-paper/70 p-3">
+          <span class="grid size-9 place-items-center rounded-full bg-ink text-lg text-white" aria-hidden="true">?</span>
+          <div><p class="text-xs font-bold">New sender?</p><p class="mt-0.5 text-[10px] text-ink/60">You decide if they get through.</p></div>
+          <span class="ml-auto rounded-full bg-leaf px-3 py-2 text-[9px] font-bold uppercase tracking-wider text-white">Your call</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-5xl px-5 py-12 grid gap-8 md:grid-cols-3">
-    <div><h2 class="font-display text-xl font-bold">Входна проверка</h2><p class="mt-2 text-ink/75">Нов подател ли пише? Разрешаваш или отказваш с един клик – само веднъж.</p></div>
-    <div><h2 class="font-display text-xl font-bold">Три отделни места</h2><p class="mt-2 text-ink/75">Хора, бюлетини и бележки не се смесват в един списък.</p></div>
-    <div><h2 class="font-display text-xl font-bold">Без следене</h2><p class="mt-2 text-ink/75">Блокираме скритите пиксели, които издават кога си отворил писмо.</p></div>
+  <section class="bg-mist/65 py-20">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-leaf">Email, made more human</p>
+        <h2 class="mt-4 font-display text-4xl font-bold leading-tight sm:text-5xl">Not every email deserves a place in your inbox.</h2>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl bg-paper p-7 sm:p-8">
+          <span class="grid size-12 place-items-center rounded-full bg-[#FBE9E1] font-display text-xl font-bold text-marigold">01</span>
+          <h3 class="mt-7 font-display text-2xl font-bold">You open the door</h3>
+          <p class="mt-3 leading-7 text-ink/65">The first message from a new sender waits for your approval. Say yes once, and their email finds its place.</p>
+        </article>
+        <article class="rounded-3xl bg-paper p-7 sm:p-8">
+          <span class="grid size-12 place-items-center rounded-full bg-[#E3ECE0] font-display text-xl font-bold text-leaf">02</span>
+          <h3 class="mt-7 font-display text-2xl font-bold">Everything has its place</h3>
+          <p class="mt-3 leading-7 text-ink/65">Conversations, newsletters, and receipts no longer compete for attention in one endless list.</p>
+        </article>
+        <article class="rounded-3xl bg-paper p-7 sm:p-8">
+          <span class="grid size-12 place-items-center rounded-full bg-[#F6EBCB] font-display text-xl font-bold text-ink">03</span>
+          <h3 class="mt-7 font-display text-2xl font-bold">Privacy by default</h3>
+          <p class="mt-3 leading-7 text-ink/65">No ads and no tracking pixels. Your email is for you, not someone else's ad profile.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+    <div class="grid items-center gap-10 rounded-[2rem] bg-ink px-7 py-12 text-paper sm:px-12 md:grid-cols-[1fr_auto] md:py-14">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F3B9A5]">Take back your inbox</p>
+        <h2 class="mt-4 max-w-2xl font-display text-3xl font-bold leading-tight sm:text-4xl">Email can feel good again.</h2>
+      </div>
+      <a href="/pricing" class="inline-flex w-fit items-center gap-3 rounded-full bg-marigold px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-white hover:text-ink">Explore plans <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 </Layout>

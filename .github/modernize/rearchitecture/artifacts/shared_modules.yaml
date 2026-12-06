@@ -1,0 +1,70 @@
+modules:
+  - name: phoenix-router
+    kind: config
+    source_loc: "src/postbox/lib/postbox_web/router.ex:1"
+    used_by_units: [home-page, account-access]
+    fields:
+      - name: "GET /"
+        type: "route -> PageController.home/2"
+      - name: account-routes
+        type: "LiveView and controller route declarations"
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Shared routing table defines entry points for both analyzed web units."
+
+  - name: web-layouts
+    kind: utility
+    source_loc: "src/postbox/lib/postbox_web/components/layouts.ex:1"
+    used_by_units: [home-page, account-access]
+    fields:
+      - name: root
+        type: "HEEx root document template"
+      - name: app
+        type: "Phoenix component layout"
+      - name: theme_toggle
+        type: "Phoenix component used by the home-page template"
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Shared page shell and rendering components."
+
+  - name: ecto-repo
+    kind: store
+    source_loc: "src/postbox/lib/postbox/repo.ex:1"
+    used_by_units: [account-access, mail-processing]
+    fields:
+      - name: transaction
+        type: "Repo.transaction/1"
+      - name: insert
+        type: "Repo.insert/1 and Repo.insert!/1"
+      - name: update
+        type: "Repo.update/1 and Repo.update!/1"
+      - name: delete_all
+        type: "Repo.delete_all/1"
+      - name: all
+        type: "Repo.all/1"
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Common Ecto persistence boundary for account and mail contexts."
+
+  - name: account-user
+    kind: dto
+    source_loc: "src/postbox/lib/postbox/accounts/user.ex:1"
+    used_by_units: [account-access, mail-processing]
+    fields:
+      - name: id
+        type: "binary_id"
+      - name: email
+        type: "string"
+      - name: hashed_password
+        type: "string"
+      - name: confirmed_at
+        type: "utc_datetime"
+      - name: authenticated_at
+        type: "virtual utc_datetime"
+    god_class: false
+    split_candidate: false
+    migration_strategy: wrap
+    notes: "Mail operations are scoped by the same persisted user identity as account workflows."

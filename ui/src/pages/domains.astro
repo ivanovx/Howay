@@ -1,14 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const steps = ['Въведи домейна си', 'Добави няколко DNS записа при регистратора', 'Покани колегите си', 'Прехвърли старите писма'];
+const steps = ['Enter your domain', 'Add a few DNS records with your provider', 'Invite your team', 'Move over your existing email'];
 ---
-<Layout title="Домейни" description="Използвай Плик с твоя собствен домейн.">
-  <div class="mx-auto max-w-4xl px-5 pt-14">
-    <h1 class="font-display text-4xl font-bold">Твоят домейн, нашата поща.</h1>
-    <p class="mt-3 text-lg text-ink/80 max-w-xl">Сам ли си или имаш десетки служители – адресите са @твоя-домейн.bg.</p>
-    <ol class="mt-8 space-y-3 list-decimal pl-5 text-lg">
-      {steps.map((s) => <li>{s}</li>)}
-    </ol>
-    <a href="/pricing" class="inline-block mt-8 rounded-full bg-ink text-paper px-6 py-3 font-medium">Виж цената</a>
+<Layout title="Domains" description="Use Howay with your own domain.">
+  <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="grid gap-12 md:grid-cols-[1fr_0.8fr] md:items-center">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-leaf">Your address. Your inbox.</p>
+        <h1 class="mt-6 max-w-2xl font-display text-5xl font-bold leading-[1.05] sm:text-6xl">Your domain, <span class="text-marigold">your people.</span></h1>
+        <p class="mt-5 max-w-xl text-lg leading-8 text-ink/70">Whether you're a team of one or a team of dozens, give everyone an address at your-domain.com.</p>
+        <a href="/pricing" class="mt-8 inline-flex rounded-full bg-ink px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-marigold">View pricing <span class="ml-3" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="rounded-[2rem] bg-[#F3D789] p-7 sm:p-10">
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/60">Easy to set up</p>
+        <ol class="mt-6 space-y-3">
+          {steps.map((s, i) => (
+            <li class="flex items-center gap-4 rounded-2xl bg-paper/80 p-4">
+              <span class="grid size-9 shrink-0 place-items-center rounded-full bg-leaf text-xs font-bold text-white">0{i + 1}</span>
+              <span class="text-sm font-semibold">{s}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   </div>
 </Layout>

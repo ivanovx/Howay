@@ -1,8 +1,8 @@
-# Плик (Astro + Tailwind)
+# Howay (Astro + Tailwind CSS)
 
 ```bash
 npm install
 npm run dev
 ```
 
-Страници: `/`, `/features`, `/pricing`, `/work`, `/domains`, `/about`, `/help`, `/privacy`, `/login` (демо).
+Pages: `/`, `/features`, `/pricing`, `/work`, `/domains`, `/about`, `/help`, `/privacy`, and `/login` (demo).

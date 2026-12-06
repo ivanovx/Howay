@@ -1,29 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Вход" bare>
-  <div class="min-h-screen grid place-items-center px-5">
-    <div class="w-full max-w-sm">
-      <a href="/" class="font-display text-2xl font-bold">Плик</a>
-      <h1 class="font-display text-3xl font-bold mt-6">Вход</h1>
-      <form id="login" class="mt-6 space-y-4">
-        <label class="block text-sm font-medium">Имейл
-          <input type="email" required autocomplete="username" class="mt-1 w-full rounded-lg border border-ink/30 bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf" />
+<Layout title="Sign in" bare>
+  <div class="relative grid min-h-screen place-items-center overflow-hidden px-5 py-12">
+    <div class="absolute -left-20 -top-20 size-72 rounded-full bg-[#F3D789]/60 blur-3xl"></div>
+    <div class="absolute -bottom-28 -right-20 size-80 rounded-full bg-[#F4D6C7]/70 blur-3xl"></div>
+    <div class="relative w-full max-w-md rounded-[2rem] border border-ink/10 bg-white/85 p-7 shadow-card backdrop-blur sm:p-10">
+      <a href="/" class="inline-flex items-center gap-2 font-display text-2xl font-bold">
+        <span class="grid size-9 place-items-center rounded-full bg-marigold font-sans text-lg text-white" aria-hidden="true">H</span>Howay
+      </a>
+      <p class="mt-10 text-[10px] font-bold uppercase tracking-[0.2em] text-leaf">Good to have you here</p>
+      <h1 class="mt-3 font-display text-4xl font-bold">Sign in</h1>
+      <p class="mt-3 text-sm leading-6 text-ink/65">Sign in to your demo account to continue.</p>
+      <form id="login" class="mt-7 space-y-5">
+        <label class="block text-sm font-medium">Email
+          <input type="email" required autocomplete="username" class="mt-2 w-full rounded-xl border border-ink/15 bg-paper px-4 py-3.5 outline-none transition focus:border-leaf" />
         </label>
-        <label class="block text-sm font-medium">Парола
-          <input type="password" required autocomplete="current-password" class="mt-1 w-full rounded-lg border border-ink/30 bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf" />
+        <label class="block text-sm font-medium">Password
+          <input type="password" required autocomplete="current-password" class="mt-2 w-full rounded-xl border border-ink/15 bg-paper px-4 py-3.5 outline-none transition focus:border-leaf" />
         </label>
-        <button class="w-full rounded-full bg-ink text-paper py-3 font-medium">Влез</button>
-        <p id="msg" class="text-sm text-ink/70" role="status"></p>
+        <button class="w-full rounded-full bg-ink py-4 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-marigold">Sign in <span aria-hidden="true">↗</span></button>
+        <p id="msg" class="text-sm text-ink/70" role="status" aria-live="polite"></p>
       </form>
-      <p class="mt-6 text-sm">Нямаш акаунт? <a href="/pricing" class="underline underline-offset-4">Виж плановете</a></p>
+      <p class="mt-6 text-sm text-ink/70">New to Howay? <a href="/pricing" class="font-semibold text-ink underline decoration-marigold underline-offset-4">Explore plans</a></p>
     </div>
   </div>
   <script>
     document.getElementById('login')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const m = document.getElementById('msg');
-      if (m) m.textContent = 'Това е демо форма – данните не се изпращат никъде.';
+      if (m) m.textContent = 'This is a demo form — your information is not sent anywhere.';
     });
   </script>
 </Layout>

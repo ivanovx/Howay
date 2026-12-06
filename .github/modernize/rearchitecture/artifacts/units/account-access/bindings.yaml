@@ -1,0 +1,33 @@
+unit: account-access
+bindings:
+  - type: route-declaration
+    name: "Account registration, login, confirmation, settings, password update, logout"
+    source_loc: "src/postbox/lib/postbox_web/router.ex:49"
+    target: "PostboxWeb.UserLive.* and PostboxWeb.UserSessionController"
+    must_appear_in_target: true
+    notes: "Registration/login/confirmation use the :current_user LiveView session; settings and email confirmation use :require_authenticated_user plus :require_authenticated mount."
+  - type: filter
+    name: "require_authenticated_user"
+    source_loc: "src/postbox/lib/postbox_web/router.ex:50"
+    target: "Settings LiveViews and POST /users/update-password"
+    must_appear_in_target: true
+    notes: "Browser pipeline assigns current scope; settings LiveView additionally requires sudo-mode reauthentication."
+runtime_config:
+  - key: "_postbox_key / signing_salt"
+    source_loc: "src/postbox/lib/postbox_web/endpoint.ex:5"
+    source: code
+    default_value: "Cookie session store; same_site=Lax"
+    must_appear_in_target: true
+    notes: "Cookie-based Phoenix session."
+  - key: "session validity / reissue windows"
+    source_loc: "src/postbox/lib/postbox_web/user_auth.ex:11"
+    source: code
+    default_value: "Remember cookie 14 days; session token reissue after 7 days."
+    must_appear_in_target: true
+    notes: "Session cookie and token reissue policy."
+  - key: "session and email token expiry"
+    source_loc: "src/postbox/lib/postbox/accounts/user_token.ex:11"
+    source: code
+    default_value: "Session 14 days; magic link 15 minutes; email change 7 days."
+    must_appear_in_target: true
+    notes: "Validity windows for persisted session, magic-link, and email-change tokens."

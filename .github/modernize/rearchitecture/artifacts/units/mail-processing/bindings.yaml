@@ -1,0 +1,45 @@
+unit: mail-processing
+bindings:
+  - type: di-registration
+    name: "Postbox.Mail.Parser behaviour"
+    source_loc: "src/postbox/lib/postbox/mail.ex:242"
+    target: "Configured parser module"
+    must_appear_in_target: true
+    notes: "Defaults to Postbox.Mail.Parser.Basic; selected by application environment."
+  - type: di-registration
+    name: "Postbox.Storage behaviour"
+    source_loc: "src/postbox/lib/postbox/mail.ex:243"
+    target: "Configured storage module"
+    must_appear_in_target: true
+    notes: "Defaults to Postbox.Storage.Local; Postbox.Storage.S3 is available as an adapter."
+  - type: di-registration
+    name: "Per-user mailbox process"
+    source_loc: "src/postbox/lib/postbox/application.ex:17"
+    target: "Registry and DynamicSupervisor"
+    must_appear_in_target: true
+    notes: "Mailbox GenServers serialize write operations per user and stop after five idle minutes."
+runtime_config:
+  - key: "mail_parser"
+    source_loc: "src/postbox/lib/postbox/mail.ex:242"
+    source: code
+    default_value: "Postbox.Mail.Parser.Basic"
+    must_appear_in_target: true
+    notes: "Parser implementation selected through application environment."
+  - key: "storage"
+    source_loc: "src/postbox/lib/postbox/mail.ex:243"
+    source: code
+    default_value: "Postbox.Storage.Local"
+    must_appear_in_target: true
+    notes: "Storage implementation selected through application environment."
+  - key: "storage_dir"
+    source_loc: "src/postbox/lib/postbox/storage/local.ex:17"
+    source: code
+    default_value: "priv/storage"
+    must_appear_in_target: true
+    notes: "Base directory for local raw-message objects."
+  - key: "s3_bucket"
+    source_loc: "src/postbox/lib/postbox/storage/s3.ex:21"
+    source: code
+    default_value: "Required if Postbox.Storage.S3 is selected"
+    must_appear_in_target: true
+    notes: "S3-compatible bucket setting."

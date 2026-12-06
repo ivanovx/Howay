@@ -1,0 +1,49 @@
+unit: account-access
+side_effects:
+  - source_loc: "src/postbox/lib/postbox_web/live/user_live/registration.ex:58"
+    effect: "Persist a user account, then send confirmation/login instructions by email."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox_web/user_auth.ex:112"
+    effect: "Create a persisted session token and store it in the browser session; optionally set the signed remember-me cookie."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox_web/user_auth.ex:49"
+    effect: "On logout, delete the session token, broadcast a LiveView disconnect, clear session/cookie state, and redirect to /."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox/accounts.ex:287"
+    effect: "On password change, update the user and revoke all previously issued tokens."
+    must_preserve: true
+branches:
+  - source_loc: "src/postbox/lib/postbox_web/controllers/user_session_controller.ex:16"
+    condition: "A magic-link login token verifies."
+    behavior: "Authenticate the user; confirm an unconfirmed passwordless user and invalidate prior tokens."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox_web/controllers/user_session_controller.ex:43"
+    condition: "Email/password credentials are invalid."
+    behavior: "Show the same generic invalid-credentials message for unknown email and wrong password; return to login."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox_web/live/user_live/login.ex:114"
+    condition: "A magic-link request names an email."
+    behavior: "Send instructions only if the account exists, but always show the same confirmation message to avoid account enumeration."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox_web/user_auth.ex:234"
+    condition: "The settings page is accessed without recent authentication."
+    behavior: "Require sudo mode and redirect to login when authentication is older than the allowed window."
+    must_preserve: true
+error_paths:
+  - source_loc: "src/postbox/lib/postbox_web/controllers/user_session_controller.ex:25"
+    trigger: "Magic link is invalid or expired."
+    outcome: "Set an error flash and redirect to /users/log-in."
+    contract: "HTTP redirect to /users/log-in."
+    must_preserve: true
+  - source_loc: "src/postbox/lib/postbox_web/live/user_live/registration.ex:75"
+    trigger: "Registration changeset is invalid, such as malformed/duplicate email."
+    outcome: "Re-render the form with validation errors; do not proceed to send instructions."
+    contract: "LiveView validation response."
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "src/postbox/lib/postbox/accounts.ex:122"
+    scope: "Email change, user update, and deletion of the corresponding email-change token are atomic."
+    isolation: "Database adapter default; no explicit isolation override found."
+    must_preserve: true
