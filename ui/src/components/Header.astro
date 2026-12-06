@@ -1,0 +1,27 @@
+---
+const links = [
+  ['/features', 'Функции'],
+  ['/pricing', 'Цени'],
+  ['/work', 'За работа'],
+  ['/domains', 'Домейни'],
+  ['/help', 'Помощ'],
+];
+const path = Astro.url.pathname;
+---
+<header class="border-b border-ink/10">
+  <nav class="mx-auto max-w-5xl px-5 py-4 flex items-center justify-between gap-4">
+    <a href="/" class="font-display text-2xl font-bold">Плик</a>
+    <ul class="hidden md:flex gap-6 text-sm">
+      {links.map(([href, label]) => (
+        <li><a href={href} class:list={['hover:underline underline-offset-4', path.startsWith(href) && 'font-semibold underline']}>{label}</a></li>
+      ))}
+    </ul>
+    <div class="flex items-center gap-3 text-sm">
+      <a href="/login" class="hover:underline underline-offset-4">Вход</a>
+      <a href="/pricing" class="rounded-full bg-ink text-paper px-4 py-2 font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marigold">Започни</a>
+    </div>
+  </nav>
+  <ul class="md:hidden flex gap-4 overflow-x-auto px-5 pb-3 text-sm">
+    {links.map(([href, label]) => <li class="shrink-0"><a href={href}>{label}</a></li>)}
+  </ul>
+</header>

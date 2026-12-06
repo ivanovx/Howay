@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Вход" bare>
+  <div class="min-h-screen grid place-items-center px-5">
+    <div class="w-full max-w-sm">
+      <a href="/" class="font-display text-2xl font-bold">Плик</a>
+      <h1 class="font-display text-3xl font-bold mt-6">Вход</h1>
+      <form id="login" class="mt-6 space-y-4">
+        <label class="block text-sm font-medium">Имейл
+          <input type="email" required autocomplete="username" class="mt-1 w-full rounded-lg border border-ink/30 bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf" />
+        </label>
+        <label class="block text-sm font-medium">Парола
+          <input type="password" required autocomplete="current-password" class="mt-1 w-full rounded-lg border border-ink/30 bg-white px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-leaf" />
+        </label>
+        <button class="w-full rounded-full bg-ink text-paper py-3 font-medium">Влез</button>
+        <p id="msg" class="text-sm text-ink/70" role="status"></p>
+      </form>
+      <p class="mt-6 text-sm">Нямаш акаунт? <a href="/pricing" class="underline underline-offset-4">Виж плановете</a></p>
+    </div>
+  </div>
+  <script>
+    document.getElementById('login')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const m = document.getElementById('msg');
+      if (m) m.textContent = 'Това е демо форма – данните не се изпращат никъде.';
+    });
+  </script>
+</Layout>

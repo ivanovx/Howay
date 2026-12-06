@@ -1,0 +1,22 @@
+---
+const cols = [
+  ['Продукт', [['/features', 'Функции'], ['/pricing', 'Цени'], ['/work', 'За работа'], ['/domains', 'Домейни']]],
+  ['Компания', [['/about', 'За нас'], ['/privacy', 'Поверителност'], ['/help', 'Помощ'], ['/login', 'Вход']]],
+];
+---
+<footer class="border-t border-ink/10 mt-20">
+  <div class="mx-auto max-w-5xl px-5 py-10 grid gap-8 sm:grid-cols-3 text-sm">
+    <div>
+      <p class="font-display text-xl font-bold">Плик</p>
+      <p class="mt-2 text-ink/70 max-w-xs">Поща без реклами и без следене. Демо проект със структура, вдъхновена от hey.com.</p>
+    </div>
+    {cols.map(([title, items]) => (
+      <div>
+        <p class="font-semibold">{title}</p>
+        <ul class="mt-2 space-y-1">
+          {(items as string[][]).map(([href, label]) => <li><a href={href} class="text-ink/70 hover:text-ink hover:underline">{label}</a></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+</footer>

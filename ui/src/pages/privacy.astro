@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+const sections = [
+  ['Какво събираме', 'Само данните, нужни за работата на акаунта: адрес, парола (хеширана) и съдържание на пощата.'],
+  ['Какво не правим', 'Не продаваме данни, не показваме реклами и не профилираме потребителите.'],
+  ['Следене', 'Блокираме пикселите за следене във входящите писма.'],
+  ['Изтриване', 'Можеш да поискаш изтриване на акаунта и данните си по всяко време.'],
+];
+---
+<Layout title="Поверителност">
+  <div class="mx-auto max-w-2xl px-5 pt-14">
+    <h1 class="font-display text-4xl font-bold">Поверителност</h1>
+    <p class="mt-3 text-ink/70">Примерен текст за демо – замени го с реална политика.</p>
+    {sections.map(([t, d]) => (
+      <section class="mt-8"><h2 class="font-display text-2xl font-bold">{t}</h2><p class="mt-2 text-lg leading-relaxed">{d}</p></section>
+    ))}
+  </div>
+</Layout>
